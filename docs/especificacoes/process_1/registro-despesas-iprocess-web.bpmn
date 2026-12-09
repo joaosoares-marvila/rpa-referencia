@@ -1,0 +1,477 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<bpmn:definitions xmlns:bpmn="http://www.omg.org/spec/BPMN/20100524/MODEL" xmlns:bpmndi="http://www.omg.org/spec/BPMN/20100524/DI" xmlns:dc="http://www.omg.org/spec/DD/20100524/DC" xmlns:di="http://www.omg.org/spec/DD/20100524/DI" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" id="Definitions_1" targetNamespace="http://bpmn.io/schema/bpmn" exporter="apoio-especificacao-tarefa-robotizada" exporterVersion="1.0">
+  <bpmn:process id="Processo_RegistroDespesas" name="Registro de despesas no iProcess Web" isExecutable="false">
+    <bpmn:startEvent id="Inicio" name="Execução iniciada no Maestro">
+      <bpmn:outgoing>Fluxo_1</bpmn:outgoing>
+    </bpmn:startEvent>
+    <bpmn:task id="LimparPastas" name="Limpar pastas de execuções anteriores">
+      <bpmn:incoming>Fluxo_1</bpmn:incoming>
+      <bpmn:outgoing>Fluxo_2</bpmn:outgoing>
+    </bpmn:task>
+    <bpmn:task id="Autenticar" name="Entrar no iProcess Web">
+      <bpmn:incoming>Fluxo_2</bpmn:incoming>
+      <bpmn:outgoing>Fluxo_3</bpmn:outgoing>
+    </bpmn:task>
+    <bpmn:boundaryEvent id="ErroAutenticar" name="Falha ao entrar no iProcess Web" attachedToRef="Autenticar">
+      <bpmn:outgoing>Fluxo_24</bpmn:outgoing>
+      <bpmn:errorEventDefinition id="ErroAutenticar_Def" />
+    </bpmn:boundaryEvent>
+    <bpmn:task id="BaixarRelatorio" name="Baixar o relatório de despesas">
+      <bpmn:incoming>Fluxo_3</bpmn:incoming>
+      <bpmn:outgoing>Fluxo_4</bpmn:outgoing>
+    </bpmn:task>
+    <bpmn:boundaryEvent id="ErroBaixar" name="Relatório não baixado no prazo" attachedToRef="BaixarRelatorio">
+      <bpmn:outgoing>Fluxo_25</bpmn:outgoing>
+      <bpmn:errorEventDefinition id="ErroBaixar_Def" />
+    </bpmn:boundaryEvent>
+    <bpmn:task id="LerRelatorio" name="Ler o relatório de despesas">
+      <bpmn:incoming>Fluxo_4</bpmn:incoming>
+      <bpmn:outgoing>Fluxo_5</bpmn:outgoing>
+    </bpmn:task>
+    <bpmn:boundaryEvent id="ErroLer" name="Planilha inválida ou com Id repetido" attachedToRef="LerRelatorio">
+      <bpmn:outgoing>Fluxo_26</bpmn:outgoing>
+      <bpmn:errorEventDefinition id="ErroLer_Def" />
+    </bpmn:boundaryEvent>
+    <bpmn:exclusiveGateway id="GwLaco">
+      <bpmn:incoming>Fluxo_5</bpmn:incoming>
+      <bpmn:incoming>Fluxo_12</bpmn:incoming>
+      <bpmn:outgoing>Fluxo_6</bpmn:outgoing>
+    </bpmn:exclusiveGateway>
+    <bpmn:task id="RegistrarDespesa" name="Registrar a despesa no iProcess Web">
+      <bpmn:incoming>Fluxo_6</bpmn:incoming>
+      <bpmn:outgoing>Fluxo_7</bpmn:outgoing>
+    </bpmn:task>
+    <bpmn:exclusiveGateway id="GwRegistro" name="Despesa registrada com sucesso?">
+      <bpmn:incoming>Fluxo_7</bpmn:incoming>
+      <bpmn:outgoing>Fluxo_8</bpmn:outgoing>
+      <bpmn:outgoing>Fluxo_9</bpmn:outgoing>
+    </bpmn:exclusiveGateway>
+    <bpmn:task id="RegistrarFalhaDespesa" name="Registrar falha da despesa">
+      <bpmn:incoming>Fluxo_9</bpmn:incoming>
+      <bpmn:outgoing>Fluxo_10</bpmn:outgoing>
+    </bpmn:task>
+    <bpmn:exclusiveGateway id="GwJuncao">
+      <bpmn:incoming>Fluxo_8</bpmn:incoming>
+      <bpmn:incoming>Fluxo_10</bpmn:incoming>
+      <bpmn:outgoing>Fluxo_11</bpmn:outgoing>
+    </bpmn:exclusiveGateway>
+    <bpmn:exclusiveGateway id="GwMaisDespesas" name="Há mais despesas a registrar?">
+      <bpmn:incoming>Fluxo_11</bpmn:incoming>
+      <bpmn:outgoing>Fluxo_12</bpmn:outgoing>
+      <bpmn:outgoing>Fluxo_13</bpmn:outgoing>
+    </bpmn:exclusiveGateway>
+    <bpmn:task id="GravarPlanilha" name="Gravar o status das despesas na planilha">
+      <bpmn:incoming>Fluxo_13</bpmn:incoming>
+      <bpmn:outgoing>Fluxo_14</bpmn:outgoing>
+    </bpmn:task>
+    <bpmn:boundaryEvent id="ErroGravar" name="Planilha não gravada" attachedToRef="GravarPlanilha">
+      <bpmn:outgoing>Fluxo_27</bpmn:outgoing>
+      <bpmn:errorEventDefinition id="ErroGravar_Def" />
+    </bpmn:boundaryEvent>
+    <bpmn:task id="MoverPlanilha" name="Mover a planilha para a pasta de saída">
+      <bpmn:incoming>Fluxo_14</bpmn:incoming>
+      <bpmn:outgoing>Fluxo_15</bpmn:outgoing>
+    </bpmn:task>
+    <bpmn:task id="AnexarPlanilha" name="Anexar a planilha à execução no Maestro">
+      <bpmn:incoming>Fluxo_15</bpmn:incoming>
+      <bpmn:outgoing>Fluxo_16</bpmn:outgoing>
+    </bpmn:task>
+    <bpmn:boundaryEvent id="ErroAnexar" name="Falha ao anexar a planilha" attachedToRef="AnexarPlanilha" cancelActivity="false">
+      <bpmn:outgoing>Fluxo_29</bpmn:outgoing>
+      <bpmn:errorEventDefinition id="ErroAnexar_Def" />
+    </bpmn:boundaryEvent>
+    <bpmn:exclusiveGateway id="GwJuncao3">
+      <bpmn:incoming>Fluxo_16</bpmn:incoming>
+      <bpmn:incoming>Fluxo_29</bpmn:incoming>
+      <bpmn:outgoing>Fluxo_17</bpmn:outgoing>
+    </bpmn:exclusiveGateway>
+    <bpmn:exclusiveGateway id="GwEmail" name="O envio de e-mail está habilitado?">
+      <bpmn:incoming>Fluxo_17</bpmn:incoming>
+      <bpmn:outgoing>Fluxo_18</bpmn:outgoing>
+      <bpmn:outgoing>Fluxo_19</bpmn:outgoing>
+    </bpmn:exclusiveGateway>
+    <bpmn:sendTask id="EnviarEmail" name="Enviar o relatório por e-mail">
+      <bpmn:incoming>Fluxo_18</bpmn:incoming>
+      <bpmn:outgoing>Fluxo_20</bpmn:outgoing>
+    </bpmn:sendTask>
+    <bpmn:boundaryEvent id="ErroEmail" name="Falha no envio do e-mail" attachedToRef="EnviarEmail" cancelActivity="false">
+      <bpmn:outgoing>Fluxo_30</bpmn:outgoing>
+      <bpmn:errorEventDefinition id="ErroEmail_Def" />
+    </bpmn:boundaryEvent>
+    <bpmn:task id="AlertarEmail" name="Alertar falha no envio do e-mail">
+      <bpmn:incoming>Fluxo_30</bpmn:incoming>
+      <bpmn:outgoing>Fluxo_31</bpmn:outgoing>
+    </bpmn:task>
+    <bpmn:exclusiveGateway id="GwJuncao2">
+      <bpmn:incoming>Fluxo_19</bpmn:incoming>
+      <bpmn:incoming>Fluxo_20</bpmn:incoming>
+      <bpmn:incoming>Fluxo_31</bpmn:incoming>
+      <bpmn:outgoing>Fluxo_21</bpmn:outgoing>
+    </bpmn:exclusiveGateway>
+    <bpmn:exclusiveGateway id="GwPendencias" name="Houve despesas com falha ou e-mail não enviado?">
+      <bpmn:incoming>Fluxo_21</bpmn:incoming>
+      <bpmn:outgoing>Fluxo_22</bpmn:outgoing>
+      <bpmn:outgoing>Fluxo_23</bpmn:outgoing>
+    </bpmn:exclusiveGateway>
+    <bpmn:endEvent id="FimConcluido" name="Execução concluída">
+      <bpmn:incoming>Fluxo_23</bpmn:incoming>
+    </bpmn:endEvent>
+    <bpmn:endEvent id="FimPendencias" name="Execução concluída com pendências">
+      <bpmn:incoming>Fluxo_22</bpmn:incoming>
+    </bpmn:endEvent>
+    <bpmn:exclusiveGateway id="GwJuncao4">
+      <bpmn:incoming>Fluxo_24</bpmn:incoming>
+      <bpmn:incoming>Fluxo_25</bpmn:incoming>
+      <bpmn:incoming>Fluxo_26</bpmn:incoming>
+      <bpmn:incoming>Fluxo_27</bpmn:incoming>
+      <bpmn:outgoing>Fluxo_28</bpmn:outgoing>
+    </bpmn:exclusiveGateway>
+    <bpmn:task id="RegistrarFalhaExecucao" name="Registrar falha da execução">
+      <bpmn:incoming>Fluxo_28</bpmn:incoming>
+      <bpmn:outgoing>Fluxo_32</bpmn:outgoing>
+    </bpmn:task>
+    <bpmn:endEvent id="FimErro" name="Execução interrompida">
+      <bpmn:incoming>Fluxo_32</bpmn:incoming>
+      <bpmn:errorEventDefinition id="FimErro_Def" />
+    </bpmn:endEvent>
+    <bpmn:sequenceFlow id="Fluxo_1" sourceRef="Inicio" targetRef="LimparPastas" />
+    <bpmn:sequenceFlow id="Fluxo_2" sourceRef="LimparPastas" targetRef="Autenticar" />
+    <bpmn:sequenceFlow id="Fluxo_3" sourceRef="Autenticar" targetRef="BaixarRelatorio" />
+    <bpmn:sequenceFlow id="Fluxo_4" sourceRef="BaixarRelatorio" targetRef="LerRelatorio" />
+    <bpmn:sequenceFlow id="Fluxo_5" sourceRef="LerRelatorio" targetRef="GwLaco" />
+    <bpmn:sequenceFlow id="Fluxo_6" sourceRef="GwLaco" targetRef="RegistrarDespesa" />
+    <bpmn:sequenceFlow id="Fluxo_7" sourceRef="RegistrarDespesa" targetRef="GwRegistro" />
+    <bpmn:sequenceFlow id="Fluxo_8" name="Sim" sourceRef="GwRegistro" targetRef="GwJuncao" />
+    <bpmn:sequenceFlow id="Fluxo_9" name="Não" sourceRef="GwRegistro" targetRef="RegistrarFalhaDespesa" />
+    <bpmn:sequenceFlow id="Fluxo_10" sourceRef="RegistrarFalhaDespesa" targetRef="GwJuncao" />
+    <bpmn:sequenceFlow id="Fluxo_11" sourceRef="GwJuncao" targetRef="GwMaisDespesas" />
+    <bpmn:sequenceFlow id="Fluxo_12" name="Sim" sourceRef="GwMaisDespesas" targetRef="GwLaco" />
+    <bpmn:sequenceFlow id="Fluxo_13" name="Não" sourceRef="GwMaisDespesas" targetRef="GravarPlanilha" />
+    <bpmn:sequenceFlow id="Fluxo_14" sourceRef="GravarPlanilha" targetRef="MoverPlanilha" />
+    <bpmn:sequenceFlow id="Fluxo_15" sourceRef="MoverPlanilha" targetRef="AnexarPlanilha" />
+    <bpmn:sequenceFlow id="Fluxo_16" sourceRef="AnexarPlanilha" targetRef="GwJuncao3" />
+    <bpmn:sequenceFlow id="Fluxo_17" sourceRef="GwJuncao3" targetRef="GwEmail" />
+    <bpmn:sequenceFlow id="Fluxo_18" name="Sim" sourceRef="GwEmail" targetRef="EnviarEmail" />
+    <bpmn:sequenceFlow id="Fluxo_19" name="Não" sourceRef="GwEmail" targetRef="GwJuncao2" />
+    <bpmn:sequenceFlow id="Fluxo_20" sourceRef="EnviarEmail" targetRef="GwJuncao2" />
+    <bpmn:sequenceFlow id="Fluxo_21" sourceRef="GwJuncao2" targetRef="GwPendencias" />
+    <bpmn:sequenceFlow id="Fluxo_22" name="Sim" sourceRef="GwPendencias" targetRef="FimPendencias" />
+    <bpmn:sequenceFlow id="Fluxo_23" name="Não" sourceRef="GwPendencias" targetRef="FimConcluido" />
+    <bpmn:sequenceFlow id="Fluxo_24" sourceRef="ErroAutenticar" targetRef="GwJuncao4" />
+    <bpmn:sequenceFlow id="Fluxo_25" sourceRef="ErroBaixar" targetRef="GwJuncao4" />
+    <bpmn:sequenceFlow id="Fluxo_26" sourceRef="ErroLer" targetRef="GwJuncao4" />
+    <bpmn:sequenceFlow id="Fluxo_27" sourceRef="ErroGravar" targetRef="GwJuncao4" />
+    <bpmn:sequenceFlow id="Fluxo_28" sourceRef="GwJuncao4" targetRef="RegistrarFalhaExecucao" />
+    <bpmn:sequenceFlow id="Fluxo_29" sourceRef="ErroAnexar" targetRef="GwJuncao3" />
+    <bpmn:sequenceFlow id="Fluxo_30" sourceRef="ErroEmail" targetRef="AlertarEmail" />
+    <bpmn:sequenceFlow id="Fluxo_31" sourceRef="AlertarEmail" targetRef="GwJuncao2" />
+    <bpmn:sequenceFlow id="Fluxo_32" sourceRef="RegistrarFalhaExecucao" targetRef="FimErro" />
+  </bpmn:process>
+  <bpmndi:BPMNDiagram id="BPMNDiagram_1">
+    <bpmndi:BPMNPlane id="BPMNPlane_1" bpmnElement="Processo_RegistroDespesas">
+      <bpmndi:BPMNShape id="Inicio_di" bpmnElement="Inicio">
+        <dc:Bounds x="107" y="92" width="36" height="36" />
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="61" y="132" width="128" height="28" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="LimparPastas_di" bpmnElement="LimparPastas">
+        <dc:Bounds x="240" y="70" width="110" height="80" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Autenticar_di" bpmnElement="Autenticar">
+        <dc:Bounds x="410" y="70" width="110" height="80" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="BaixarRelatorio_di" bpmnElement="BaixarRelatorio">
+        <dc:Bounds x="580" y="70" width="110" height="80" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="LerRelatorio_di" bpmnElement="LerRelatorio">
+        <dc:Bounds x="750" y="70" width="110" height="80" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="GwLaco_di" bpmnElement="GwLaco" isMarkerVisible="true">
+        <dc:Bounds x="950" y="85" width="50" height="50" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="RegistrarDespesa_di" bpmnElement="RegistrarDespesa">
+        <dc:Bounds x="1090" y="70" width="110" height="80" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="GwRegistro_di" bpmnElement="GwRegistro" isMarkerVisible="true">
+        <dc:Bounds x="1290" y="85" width="50" height="50" />
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="1245" y="53" width="140" height="28" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="RegistrarFalhaDespesa_di" bpmnElement="RegistrarFalhaDespesa">
+        <dc:Bounds x="1430" y="210" width="110" height="80" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="GwJuncao_di" bpmnElement="GwJuncao" isMarkerVisible="true">
+        <dc:Bounds x="1630" y="85" width="50" height="50" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="GwMaisDespesas_di" bpmnElement="GwMaisDespesas" isMarkerVisible="true">
+        <dc:Bounds x="1800" y="85" width="50" height="50" />
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="1767" y="53" width="116" height="28" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="GravarPlanilha_di" bpmnElement="GravarPlanilha">
+        <dc:Bounds x="1940" y="70" width="110" height="80" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="MoverPlanilha_di" bpmnElement="MoverPlanilha">
+        <dc:Bounds x="2110" y="70" width="110" height="80" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="AnexarPlanilha_di" bpmnElement="AnexarPlanilha">
+        <dc:Bounds x="2280" y="70" width="110" height="80" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="GwJuncao3_di" bpmnElement="GwJuncao3" isMarkerVisible="true">
+        <dc:Bounds x="2480" y="85" width="50" height="50" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="GwEmail_di" bpmnElement="GwEmail" isMarkerVisible="true">
+        <dc:Bounds x="2650" y="85" width="50" height="50" />
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="2605" y="53" width="140" height="28" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="EnviarEmail_di" bpmnElement="EnviarEmail">
+        <dc:Bounds x="2790" y="70" width="110" height="80" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="AlertarEmail_di" bpmnElement="AlertarEmail">
+        <dc:Bounds x="2960" y="210" width="110" height="80" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="GwJuncao2_di" bpmnElement="GwJuncao2" isMarkerVisible="true">
+        <dc:Bounds x="3160" y="85" width="50" height="50" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="GwPendencias_di" bpmnElement="GwPendencias" isMarkerVisible="true">
+        <dc:Bounds x="3330" y="85" width="50" height="50" />
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="3294" y="39" width="122" height="42" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="FimConcluido_di" bpmnElement="FimConcluido">
+        <dc:Bounds x="3507" y="232" width="36" height="36" />
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="3467" y="272" width="116" height="14" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="FimPendencias_di" bpmnElement="FimPendencias">
+        <dc:Bounds x="3507" y="92" width="36" height="36" />
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="3455" y="132" width="140" height="28" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="GwJuncao4_di" bpmnElement="GwJuncao4" isMarkerVisible="true">
+        <dc:Bounds x="2140" y="225" width="50" height="50" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="RegistrarFalhaExecucao_di" bpmnElement="RegistrarFalhaExecucao">
+        <dc:Bounds x="2280" y="210" width="110" height="80" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="FimErro_di" bpmnElement="FimErro">
+        <dc:Bounds x="2487" y="232" width="36" height="36" />
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="2438" y="272" width="134" height="14" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="ErroAutenticar_di" bpmnElement="ErroAutenticar">
+        <dc:Bounds x="480" y="132" width="36" height="36" />
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="504" y="170" width="116" height="28" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="ErroBaixar_di" bpmnElement="ErroBaixar">
+        <dc:Bounds x="650" y="132" width="36" height="36" />
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="674" y="170" width="134" height="28" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="ErroLer_di" bpmnElement="ErroLer">
+        <dc:Bounds x="820" y="132" width="36" height="36" />
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="844" y="170" width="128" height="28" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="ErroGravar_di" bpmnElement="ErroGravar">
+        <dc:Bounds x="2010" y="132" width="36" height="36" />
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="2034" y="170" width="128" height="14" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="ErroAnexar_di" bpmnElement="ErroAnexar">
+        <dc:Bounds x="2350" y="132" width="36" height="36" />
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="2374" y="170" width="109" height="28" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="ErroEmail_di" bpmnElement="ErroEmail">
+        <dc:Bounds x="2860" y="132" width="36" height="36" />
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="2884" y="170" width="109" height="28" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNEdge id="Fluxo_1_di" bpmnElement="Fluxo_1">
+        <di:waypoint x="143" y="110" />
+        <di:waypoint x="240" y="110" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Fluxo_2_di" bpmnElement="Fluxo_2">
+        <di:waypoint x="350" y="110" />
+        <di:waypoint x="410" y="110" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Fluxo_3_di" bpmnElement="Fluxo_3">
+        <di:waypoint x="520" y="110" />
+        <di:waypoint x="580" y="110" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Fluxo_4_di" bpmnElement="Fluxo_4">
+        <di:waypoint x="690" y="110" />
+        <di:waypoint x="750" y="110" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Fluxo_5_di" bpmnElement="Fluxo_5">
+        <di:waypoint x="860" y="110" />
+        <di:waypoint x="950" y="110" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Fluxo_6_di" bpmnElement="Fluxo_6">
+        <di:waypoint x="1000" y="110" />
+        <di:waypoint x="1090" y="110" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Fluxo_7_di" bpmnElement="Fluxo_7">
+        <di:waypoint x="1200" y="110" />
+        <di:waypoint x="1290" y="110" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Fluxo_8_di" bpmnElement="Fluxo_8">
+        <di:waypoint x="1340" y="110" />
+        <di:waypoint x="1630" y="110" />
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="1346" y="92" width="23" height="14" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Fluxo_9_di" bpmnElement="Fluxo_9">
+        <di:waypoint x="1315" y="135" />
+        <di:waypoint x="1315" y="250" />
+        <di:waypoint x="1430" y="250" />
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="1320" y="139" width="23" height="14" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Fluxo_10_di" bpmnElement="Fluxo_10">
+        <di:waypoint x="1540" y="250" />
+        <di:waypoint x="1655" y="250" />
+        <di:waypoint x="1655" y="135" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Fluxo_11_di" bpmnElement="Fluxo_11">
+        <di:waypoint x="1680" y="110" />
+        <di:waypoint x="1800" y="110" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Fluxo_12_di" bpmnElement="Fluxo_12">
+        <di:waypoint x="1825" y="135" />
+        <di:waypoint x="1825" y="328" />
+        <di:waypoint x="928" y="328" />
+        <di:waypoint x="928" y="110" />
+        <di:waypoint x="950" y="110" />
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="1830" y="139" width="23" height="14" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Fluxo_13_di" bpmnElement="Fluxo_13">
+        <di:waypoint x="1850" y="110" />
+        <di:waypoint x="1940" y="110" />
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="1856" y="92" width="23" height="14" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Fluxo_14_di" bpmnElement="Fluxo_14">
+        <di:waypoint x="2050" y="110" />
+        <di:waypoint x="2110" y="110" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Fluxo_15_di" bpmnElement="Fluxo_15">
+        <di:waypoint x="2220" y="110" />
+        <di:waypoint x="2280" y="110" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Fluxo_16_di" bpmnElement="Fluxo_16">
+        <di:waypoint x="2390" y="110" />
+        <di:waypoint x="2480" y="110" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Fluxo_17_di" bpmnElement="Fluxo_17">
+        <di:waypoint x="2530" y="110" />
+        <di:waypoint x="2650" y="110" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Fluxo_18_di" bpmnElement="Fluxo_18">
+        <di:waypoint x="2700" y="110" />
+        <di:waypoint x="2790" y="110" />
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="2706" y="92" width="23" height="14" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Fluxo_19_di" bpmnElement="Fluxo_19">
+        <di:waypoint x="2700" y="110" />
+        <di:waypoint x="3160" y="110" />
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="2706" y="92" width="23" height="14" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Fluxo_20_di" bpmnElement="Fluxo_20">
+        <di:waypoint x="2900" y="110" />
+        <di:waypoint x="3160" y="110" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Fluxo_21_di" bpmnElement="Fluxo_21">
+        <di:waypoint x="3210" y="110" />
+        <di:waypoint x="3330" y="110" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Fluxo_22_di" bpmnElement="Fluxo_22">
+        <di:waypoint x="3380" y="110" />
+        <di:waypoint x="3507" y="110" />
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="3386" y="92" width="23" height="14" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Fluxo_23_di" bpmnElement="Fluxo_23">
+        <di:waypoint x="3355" y="135" />
+        <di:waypoint x="3355" y="250" />
+        <di:waypoint x="3507" y="250" />
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="3360" y="139" width="23" height="14" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Fluxo_24_di" bpmnElement="Fluxo_24">
+        <di:waypoint x="498" y="168" />
+        <di:waypoint x="498" y="174" />
+        <di:waypoint x="2118" y="174" />
+        <di:waypoint x="2118" y="250" />
+        <di:waypoint x="2140" y="250" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Fluxo_25_di" bpmnElement="Fluxo_25">
+        <di:waypoint x="668" y="168" />
+        <di:waypoint x="668" y="250" />
+        <di:waypoint x="2140" y="250" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Fluxo_26_di" bpmnElement="Fluxo_26">
+        <di:waypoint x="838" y="168" />
+        <di:waypoint x="838" y="250" />
+        <di:waypoint x="2140" y="250" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Fluxo_27_di" bpmnElement="Fluxo_27">
+        <di:waypoint x="2028" y="168" />
+        <di:waypoint x="2028" y="250" />
+        <di:waypoint x="2140" y="250" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Fluxo_28_di" bpmnElement="Fluxo_28">
+        <di:waypoint x="2190" y="250" />
+        <di:waypoint x="2280" y="250" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Fluxo_29_di" bpmnElement="Fluxo_29">
+        <di:waypoint x="2368" y="168" />
+        <di:waypoint x="2368" y="192" />
+        <di:waypoint x="2505" y="192" />
+        <di:waypoint x="2505" y="135" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Fluxo_30_di" bpmnElement="Fluxo_30">
+        <di:waypoint x="2878" y="168" />
+        <di:waypoint x="2878" y="250" />
+        <di:waypoint x="2960" y="250" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Fluxo_31_di" bpmnElement="Fluxo_31">
+        <di:waypoint x="3070" y="250" />
+        <di:waypoint x="3185" y="250" />
+        <di:waypoint x="3185" y="135" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Fluxo_32_di" bpmnElement="Fluxo_32">
+        <di:waypoint x="2390" y="250" />
+        <di:waypoint x="2487" y="250" />
+      </bpmndi:BPMNEdge>
+    </bpmndi:BPMNPlane>
+  </bpmndi:BPMNDiagram>
+</bpmn:definitions>

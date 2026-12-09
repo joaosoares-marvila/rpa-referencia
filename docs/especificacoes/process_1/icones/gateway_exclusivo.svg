@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="25" height="25" viewBox="0 0 46 46" font-family="Arial, Helvetica, sans-serif">
+<defs><marker id="seta" viewBox="0 0 10 10" refX="10" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#EF6C00"/></marker><marker id="padrao" viewBox="0 0 10 10" refX="0" refY="5" markerWidth="10" markerHeight="10" orient="auto"><path d="M3,1 L7,9" stroke="#EF6C00" stroke-width="1.5"/></marker></defs>
+
+<polygon points="23.0,3.0 43.0,23.0 23.0,43.0 3.0,23.0" fill="#FFF3E0" stroke="#EF6C00" stroke-width="1.6"/>
+<path d="M14.0,14.0 L32.0,32.0 M32.0,14.0 L14.0,32.0" stroke="#EF6C00" stroke-width="3"/>
+</svg>

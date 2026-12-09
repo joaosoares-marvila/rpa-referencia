@@ -1,0 +1,165 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="3670" height="398" viewBox="0 0 3670 398" font-family="Arial, Helvetica, sans-serif">
+<defs><marker id="seta" viewBox="0 0 10 10" refX="10" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#222"/></marker><marker id="padrao" viewBox="0 0 10 10" refX="0" refY="5" markerWidth="10" markerHeight="10" orient="auto"><path d="M3,1 L7,9" stroke="#222" stroke-width="1.5"/></marker></defs>
+<rect width="3670" height="398" fill="#ffffff"/>
+<polyline points="143.0,110.0 240.0,110.0" fill="none" stroke="#222" stroke-width="1.4" marker-end="url(#seta)"/>
+<polyline points="350.0,110.0 410.0,110.0" fill="none" stroke="#222" stroke-width="1.4" marker-end="url(#seta)"/>
+<polyline points="520.0,110.0 580.0,110.0" fill="none" stroke="#222" stroke-width="1.4" marker-end="url(#seta)"/>
+<polyline points="690.0,110.0 750.0,110.0" fill="none" stroke="#222" stroke-width="1.4" marker-end="url(#seta)"/>
+<polyline points="860.0,110.0 950.0,110.0" fill="none" stroke="#222" stroke-width="1.4" marker-end="url(#seta)"/>
+<polyline points="1000.0,110.0 1090.0,110.0" fill="none" stroke="#222" stroke-width="1.4" marker-end="url(#seta)"/>
+<polyline points="1200.0,110.0 1290.0,110.0" fill="none" stroke="#222" stroke-width="1.4" marker-end="url(#seta)"/>
+<polyline points="1340.0,110.0 1630.0,110.0" fill="none" stroke="#222" stroke-width="1.4" marker-end="url(#seta)"/>
+<rect x="1345.0" y="92.0" width="22.6" height="14.0" fill="#fff" opacity="0.85"/>
+<text x="1347.0" y="102.0" font-size="11" text-anchor="start" font-weight="normal">Sim</text>
+<polyline points="1315.0,135.0 1315.0,250.0 1430.0,250.0" fill="none" stroke="#222" stroke-width="1.4" marker-end="url(#seta)"/>
+<rect x="1319.0" y="139.0" width="22.6" height="14.0" fill="#fff" opacity="0.85"/>
+<text x="1321.0" y="149.0" font-size="11" text-anchor="start" font-weight="normal">Não</text>
+<polyline points="1540.0,250.0 1655.0,250.0 1655.0,135.0" fill="none" stroke="#222" stroke-width="1.4" marker-end="url(#seta)"/>
+<polyline points="1680.0,110.0 1800.0,110.0" fill="none" stroke="#222" stroke-width="1.4" marker-end="url(#seta)"/>
+<polyline points="1825.0,135.0 1825.0,328.0 928.0,328.0 928.0,110.0 950.0,110.0" fill="none" stroke="#222" stroke-width="1.4" marker-end="url(#seta)"/>
+<rect x="1829.0" y="139.0" width="22.6" height="14.0" fill="#fff" opacity="0.85"/>
+<text x="1831.0" y="149.0" font-size="11" text-anchor="start" font-weight="normal">Sim</text>
+<polyline points="1850.0,110.0 1940.0,110.0" fill="none" stroke="#222" stroke-width="1.4" marker-end="url(#seta)"/>
+<rect x="1855.0" y="92.0" width="22.6" height="14.0" fill="#fff" opacity="0.85"/>
+<text x="1857.0" y="102.0" font-size="11" text-anchor="start" font-weight="normal">Não</text>
+<polyline points="2050.0,110.0 2110.0,110.0" fill="none" stroke="#222" stroke-width="1.4" marker-end="url(#seta)"/>
+<polyline points="2220.0,110.0 2280.0,110.0" fill="none" stroke="#222" stroke-width="1.4" marker-end="url(#seta)"/>
+<polyline points="2390.0,110.0 2480.0,110.0" fill="none" stroke="#222" stroke-width="1.4" marker-end="url(#seta)"/>
+<polyline points="2530.0,110.0 2650.0,110.0" fill="none" stroke="#222" stroke-width="1.4" marker-end="url(#seta)"/>
+<polyline points="2700.0,110.0 2790.0,110.0" fill="none" stroke="#222" stroke-width="1.4" marker-end="url(#seta)"/>
+<rect x="2705.0" y="92.0" width="22.6" height="14.0" fill="#fff" opacity="0.85"/>
+<text x="2707.0" y="102.0" font-size="11" text-anchor="start" font-weight="normal">Sim</text>
+<polyline points="2700.0,110.0 3160.0,110.0" fill="none" stroke="#222" stroke-width="1.4" marker-end="url(#seta)"/>
+<rect x="2705.0" y="92.0" width="22.6" height="14.0" fill="#fff" opacity="0.85"/>
+<text x="2707.0" y="102.0" font-size="11" text-anchor="start" font-weight="normal">Não</text>
+<polyline points="2900.0,110.0 3160.0,110.0" fill="none" stroke="#222" stroke-width="1.4" marker-end="url(#seta)"/>
+<polyline points="3210.0,110.0 3330.0,110.0" fill="none" stroke="#222" stroke-width="1.4" marker-end="url(#seta)"/>
+<polyline points="3380.0,110.0 3507.0,110.0" fill="none" stroke="#222" stroke-width="1.4" marker-end="url(#seta)"/>
+<rect x="3385.0" y="92.0" width="22.6" height="14.0" fill="#fff" opacity="0.85"/>
+<text x="3387.0" y="102.0" font-size="11" text-anchor="start" font-weight="normal">Sim</text>
+<polyline points="3355.0,135.0 3355.0,250.0 3507.0,250.0" fill="none" stroke="#222" stroke-width="1.4" marker-end="url(#seta)"/>
+<rect x="3359.0" y="139.0" width="22.6" height="14.0" fill="#fff" opacity="0.85"/>
+<text x="3361.0" y="149.0" font-size="11" text-anchor="start" font-weight="normal">Não</text>
+<polyline points="498.0,168.0 498.0,174.0 2118.0,174.0 2118.0,250.0 2140.0,250.0" fill="none" stroke="#222" stroke-width="1.4" marker-end="url(#seta)"/>
+<polyline points="668.0,168.0 668.0,250.0 2140.0,250.0" fill="none" stroke="#222" stroke-width="1.4" marker-end="url(#seta)"/>
+<polyline points="838.0,168.0 838.0,250.0 2140.0,250.0" fill="none" stroke="#222" stroke-width="1.4" marker-end="url(#seta)"/>
+<polyline points="2028.0,168.0 2028.0,250.0 2140.0,250.0" fill="none" stroke="#222" stroke-width="1.4" marker-end="url(#seta)"/>
+<polyline points="2190.0,250.0 2280.0,250.0" fill="none" stroke="#222" stroke-width="1.4" marker-end="url(#seta)"/>
+<polyline points="2368.0,168.0 2368.0,192.0 2505.0,192.0 2505.0,135.0" fill="none" stroke="#222" stroke-width="1.4" marker-end="url(#seta)"/>
+<polyline points="2878.0,168.0 2878.0,250.0 2960.0,250.0" fill="none" stroke="#222" stroke-width="1.4" marker-end="url(#seta)"/>
+<polyline points="3070.0,250.0 3185.0,250.0 3185.0,135.0" fill="none" stroke="#222" stroke-width="1.4" marker-end="url(#seta)"/>
+<polyline points="2390.0,250.0 2487.0,250.0" fill="none" stroke="#222" stroke-width="1.4" marker-end="url(#seta)"/>
+<circle cx="125.0" cy="110.0" r="18.0" fill="#fff" stroke="#222" stroke-width="1.6"/>
+<text x="125.0" y="142.0" font-size="11" text-anchor="middle" font-weight="normal">Execução iniciada no</text>
+<text x="125.0" y="155.0" font-size="11" text-anchor="middle" font-weight="normal">Maestro</text>
+<rect x="240.0" y="70.0" width="110" height="80" rx="10" fill="#fff" stroke="#222" stroke-width="1.8"/>
+<text x="295.0" y="100.0" font-size="12" text-anchor="middle" font-weight="normal">Limpar pastas de</text>
+<text x="295.0" y="114.0" font-size="12" text-anchor="middle" font-weight="normal">execuções</text>
+<text x="295.0" y="128.0" font-size="12" text-anchor="middle" font-weight="normal">anteriores</text>
+<rect x="410.0" y="70.0" width="110" height="80" rx="10" fill="#fff" stroke="#222" stroke-width="1.8"/>
+<text x="465.0" y="107.0" font-size="12" text-anchor="middle" font-weight="normal">Entrar no</text>
+<text x="465.0" y="121.0" font-size="12" text-anchor="middle" font-weight="normal">iProcess Web</text>
+<rect x="580.0" y="70.0" width="110" height="80" rx="10" fill="#fff" stroke="#222" stroke-width="1.8"/>
+<text x="635.0" y="100.0" font-size="12" text-anchor="middle" font-weight="normal">Baixar o</text>
+<text x="635.0" y="114.0" font-size="12" text-anchor="middle" font-weight="normal">relatório de</text>
+<text x="635.0" y="128.0" font-size="12" text-anchor="middle" font-weight="normal">despesas</text>
+<rect x="750.0" y="70.0" width="110" height="80" rx="10" fill="#fff" stroke="#222" stroke-width="1.8"/>
+<text x="805.0" y="107.0" font-size="12" text-anchor="middle" font-weight="normal">Ler o relatório</text>
+<text x="805.0" y="121.0" font-size="12" text-anchor="middle" font-weight="normal">de despesas</text>
+<polygon points="975.0,85.0 1000.0,110.0 975.0,135.0 950.0,110.0" fill="#fff" stroke="#222" stroke-width="1.6"/>
+<path d="M966.0,101.0 L984.0,119.0 M984.0,101.0 L966.0,119.0" stroke="#222" stroke-width="3"/>
+<rect x="1090.0" y="70.0" width="110" height="80" rx="10" fill="#fff" stroke="#222" stroke-width="1.8"/>
+<text x="1145.0" y="100.0" font-size="12" text-anchor="middle" font-weight="normal">Registrar a</text>
+<text x="1145.0" y="114.0" font-size="12" text-anchor="middle" font-weight="normal">despesa no</text>
+<text x="1145.0" y="128.0" font-size="12" text-anchor="middle" font-weight="normal">iProcess Web</text>
+<polygon points="1315.0,85.0 1340.0,110.0 1315.0,135.0 1290.0,110.0" fill="#fff" stroke="#222" stroke-width="1.6"/>
+<path d="M1306.0,101.0 L1324.0,119.0 M1324.0,101.0 L1306.0,119.0" stroke="#222" stroke-width="3"/>
+<text x="1315.0" y="63.0" font-size="11" text-anchor="middle" font-weight="normal">Despesa registrada com</text>
+<text x="1315.0" y="76.0" font-size="11" text-anchor="middle" font-weight="normal">sucesso?</text>
+<rect x="1430.0" y="210.0" width="110" height="80" rx="10" fill="#fff" stroke="#222" stroke-width="1.8"/>
+<text x="1485.0" y="247.0" font-size="12" text-anchor="middle" font-weight="normal">Registrar falha</text>
+<text x="1485.0" y="261.0" font-size="12" text-anchor="middle" font-weight="normal">da despesa</text>
+<polygon points="1655.0,85.0 1680.0,110.0 1655.0,135.0 1630.0,110.0" fill="#fff" stroke="#222" stroke-width="1.6"/>
+<path d="M1646.0,101.0 L1664.0,119.0 M1664.0,101.0 L1646.0,119.0" stroke="#222" stroke-width="3"/>
+<polygon points="1825.0,85.0 1850.0,110.0 1825.0,135.0 1800.0,110.0" fill="#fff" stroke="#222" stroke-width="1.6"/>
+<path d="M1816.0,101.0 L1834.0,119.0 M1834.0,101.0 L1816.0,119.0" stroke="#222" stroke-width="3"/>
+<text x="1825.0" y="63.0" font-size="11" text-anchor="middle" font-weight="normal">Há mais despesas a</text>
+<text x="1825.0" y="76.0" font-size="11" text-anchor="middle" font-weight="normal">registrar?</text>
+<rect x="1940.0" y="70.0" width="110" height="80" rx="10" fill="#fff" stroke="#222" stroke-width="1.8"/>
+<text x="1995.0" y="100.0" font-size="12" text-anchor="middle" font-weight="normal">Gravar o status</text>
+<text x="1995.0" y="114.0" font-size="12" text-anchor="middle" font-weight="normal">das despesas na</text>
+<text x="1995.0" y="128.0" font-size="12" text-anchor="middle" font-weight="normal">planilha</text>
+<rect x="2110.0" y="70.0" width="110" height="80" rx="10" fill="#fff" stroke="#222" stroke-width="1.8"/>
+<text x="2165.0" y="100.0" font-size="12" text-anchor="middle" font-weight="normal">Mover a planilha</text>
+<text x="2165.0" y="114.0" font-size="12" text-anchor="middle" font-weight="normal">para a pasta de</text>
+<text x="2165.0" y="128.0" font-size="12" text-anchor="middle" font-weight="normal">saída</text>
+<rect x="2280.0" y="70.0" width="110" height="80" rx="10" fill="#fff" stroke="#222" stroke-width="1.8"/>
+<text x="2335.0" y="93.0" font-size="12" text-anchor="middle" font-weight="normal">Anexar a</text>
+<text x="2335.0" y="107.0" font-size="12" text-anchor="middle" font-weight="normal">planilha à</text>
+<text x="2335.0" y="121.0" font-size="12" text-anchor="middle" font-weight="normal">execução no</text>
+<text x="2335.0" y="135.0" font-size="12" text-anchor="middle" font-weight="normal">Maestro</text>
+<polygon points="2505.0,85.0 2530.0,110.0 2505.0,135.0 2480.0,110.0" fill="#fff" stroke="#222" stroke-width="1.6"/>
+<path d="M2496.0,101.0 L2514.0,119.0 M2514.0,101.0 L2496.0,119.0" stroke="#222" stroke-width="3"/>
+<polygon points="2675.0,85.0 2700.0,110.0 2675.0,135.0 2650.0,110.0" fill="#fff" stroke="#222" stroke-width="1.6"/>
+<path d="M2666.0,101.0 L2684.0,119.0 M2684.0,101.0 L2666.0,119.0" stroke="#222" stroke-width="3"/>
+<text x="2675.0" y="63.0" font-size="11" text-anchor="middle" font-weight="normal">O envio de e-mail está</text>
+<text x="2675.0" y="76.0" font-size="11" text-anchor="middle" font-weight="normal">habilitado?</text>
+<rect x="2790.0" y="70.0" width="110" height="80" rx="10" fill="#fff" stroke="#222" stroke-width="1.8"/>
+<rect x="2798.0" y="80.0" width="15" height="10" fill="#333"/>
+<polyline points="2798.0,80.0 2805.5,86.0 2813.0,80.0" fill="none" stroke="#fff" stroke-width="1"/>
+<text x="2845.0" y="107.0" font-size="12" text-anchor="middle" font-weight="normal">Enviar o</text>
+<text x="2845.0" y="121.0" font-size="12" text-anchor="middle" font-weight="normal">relatório por</text>
+<text x="2845.0" y="135.0" font-size="12" text-anchor="middle" font-weight="normal">e-mail</text>
+<rect x="2960.0" y="210.0" width="110" height="80" rx="10" fill="#fff" stroke="#222" stroke-width="1.8"/>
+<text x="3015.0" y="247.0" font-size="12" text-anchor="middle" font-weight="normal">Alertar falha no</text>
+<text x="3015.0" y="261.0" font-size="12" text-anchor="middle" font-weight="normal">envio do e-mail</text>
+<polygon points="3185.0,85.0 3210.0,110.0 3185.0,135.0 3160.0,110.0" fill="#fff" stroke="#222" stroke-width="1.6"/>
+<path d="M3176.0,101.0 L3194.0,119.0 M3194.0,101.0 L3176.0,119.0" stroke="#222" stroke-width="3"/>
+<polygon points="3355.0,85.0 3380.0,110.0 3355.0,135.0 3330.0,110.0" fill="#fff" stroke="#222" stroke-width="1.6"/>
+<path d="M3346.0,101.0 L3364.0,119.0 M3364.0,101.0 L3346.0,119.0" stroke="#222" stroke-width="3"/>
+<text x="3355.0" y="49.0" font-size="11" text-anchor="middle" font-weight="normal">Houve despesas com</text>
+<text x="3355.0" y="62.0" font-size="11" text-anchor="middle" font-weight="normal">falha ou e-mail não</text>
+<text x="3355.0" y="75.0" font-size="11" text-anchor="middle" font-weight="normal">enviado?</text>
+<circle cx="3525.0" cy="250.0" r="18.0" fill="#fff" stroke="#222" stroke-width="4"/>
+<text x="3525.0" y="282.0" font-size="11" text-anchor="middle" font-weight="normal">Execução concluída</text>
+<circle cx="3525.0" cy="110.0" r="18.0" fill="#fff" stroke="#222" stroke-width="4"/>
+<text x="3525.0" y="142.0" font-size="11" text-anchor="middle" font-weight="normal">Execução concluída com</text>
+<text x="3525.0" y="155.0" font-size="11" text-anchor="middle" font-weight="normal">pendências</text>
+<polygon points="2165.0,225.0 2190.0,250.0 2165.0,275.0 2140.0,250.0" fill="#fff" stroke="#222" stroke-width="1.6"/>
+<path d="M2156.0,241.0 L2174.0,259.0 M2174.0,241.0 L2156.0,259.0" stroke="#222" stroke-width="3"/>
+<rect x="2280.0" y="210.0" width="110" height="80" rx="10" fill="#fff" stroke="#222" stroke-width="1.8"/>
+<text x="2335.0" y="247.0" font-size="12" text-anchor="middle" font-weight="normal">Registrar falha</text>
+<text x="2335.0" y="261.0" font-size="12" text-anchor="middle" font-weight="normal">da execução</text>
+<circle cx="2505.0" cy="250.0" r="18.0" fill="#fff" stroke="#222" stroke-width="4"/>
+<polygon points="2497.0,258.0 2502.0,243.0 2506.0,252.0 2513.0,242.0 2508.0,257.0 2504.0,248.0" fill="#222" stroke="#222" stroke-width="1.3" stroke-linejoin="round"/>
+<text x="2505.0" y="282.0" font-size="11" text-anchor="middle" font-weight="normal">Execução interrompida</text>
+<circle cx="498.0" cy="150.0" r="18.0" fill="#fff" stroke="#222" stroke-width="1.4"/>
+<circle cx="498.0" cy="150.0" r="15.0" fill="none" stroke="#222" stroke-width="1.2"/>
+<polygon points="490.0,158.0 495.0,143.0 499.0,152.0 506.0,142.0 501.0,157.0 497.0,148.0" fill="none" stroke="#222" stroke-width="1.3" stroke-linejoin="round"/>
+<text x="504.0" y="180.0" font-size="11" text-anchor="start" font-weight="normal">Falha ao entrar no</text>
+<text x="504.0" y="193.0" font-size="11" text-anchor="start" font-weight="normal">iProcess Web</text>
+<circle cx="668.0" cy="150.0" r="18.0" fill="#fff" stroke="#222" stroke-width="1.4"/>
+<circle cx="668.0" cy="150.0" r="15.0" fill="none" stroke="#222" stroke-width="1.2"/>
+<polygon points="660.0,158.0 665.0,143.0 669.0,152.0 676.0,142.0 671.0,157.0 667.0,148.0" fill="none" stroke="#222" stroke-width="1.3" stroke-linejoin="round"/>
+<text x="674.0" y="180.0" font-size="11" text-anchor="start" font-weight="normal">Relatório não baixado</text>
+<text x="674.0" y="193.0" font-size="11" text-anchor="start" font-weight="normal">no prazo</text>
+<circle cx="838.0" cy="150.0" r="18.0" fill="#fff" stroke="#222" stroke-width="1.4"/>
+<circle cx="838.0" cy="150.0" r="15.0" fill="none" stroke="#222" stroke-width="1.2"/>
+<polygon points="830.0,158.0 835.0,143.0 839.0,152.0 846.0,142.0 841.0,157.0 837.0,148.0" fill="none" stroke="#222" stroke-width="1.3" stroke-linejoin="round"/>
+<text x="844.0" y="180.0" font-size="11" text-anchor="start" font-weight="normal">Planilha inválida ou</text>
+<text x="844.0" y="193.0" font-size="11" text-anchor="start" font-weight="normal">com Id repetido</text>
+<circle cx="2028.0" cy="150.0" r="18.0" fill="#fff" stroke="#222" stroke-width="1.4"/>
+<circle cx="2028.0" cy="150.0" r="15.0" fill="none" stroke="#222" stroke-width="1.2"/>
+<polygon points="2020.0,158.0 2025.0,143.0 2029.0,152.0 2036.0,142.0 2031.0,157.0 2027.0,148.0" fill="none" stroke="#222" stroke-width="1.3" stroke-linejoin="round"/>
+<text x="2034.0" y="180.0" font-size="11" text-anchor="start" font-weight="normal">Planilha não gravada</text>
+<circle cx="2368.0" cy="150.0" r="18.0" fill="#fff" stroke="#222" stroke-width="1.4"/>
+<circle cx="2368.0" cy="150.0" r="15.0" fill="none" stroke="#222" stroke-width="1.2"/>
+<polygon points="2360.0,158.0 2365.0,143.0 2369.0,152.0 2376.0,142.0 2371.0,157.0 2367.0,148.0" fill="none" stroke="#222" stroke-width="1.3" stroke-linejoin="round"/>
+<text x="2374.0" y="180.0" font-size="11" text-anchor="start" font-weight="normal">Falha ao anexar a</text>
+<text x="2374.0" y="193.0" font-size="11" text-anchor="start" font-weight="normal">planilha</text>
+<circle cx="2878.0" cy="150.0" r="18.0" fill="#fff" stroke="#222" stroke-width="1.4"/>
+<circle cx="2878.0" cy="150.0" r="15.0" fill="none" stroke="#222" stroke-width="1.2"/>
+<polygon points="2870.0,158.0 2875.0,143.0 2879.0,152.0 2886.0,142.0 2881.0,157.0 2877.0,148.0" fill="none" stroke="#222" stroke-width="1.3" stroke-linejoin="round"/>
+<text x="2884.0" y="180.0" font-size="11" text-anchor="start" font-weight="normal">Falha no envio do</text>
+<text x="2884.0" y="193.0" font-size="11" text-anchor="start" font-weight="normal">e-mail</text>
+</svg>

@@ -1,0 +1,8 @@
+destinatarios_email:
+  - email@exemplo.com.br
+diretorio_download: C:\caminho\para\downloads
+diretorio_saida: C:\caminho\para\saida
+diretorio_logs: C:\caminho\para\logs
+label_processo: despesas_iprocess_web
+nome_processo: Registro de despesas no iProcess Web
+label_credenciais_iprocess_web: iprocess_web

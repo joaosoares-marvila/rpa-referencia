@@ -1,0 +1,5 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="21" height="21" viewBox="0 0 40 40" font-family="Arial, Helvetica, sans-serif">
+<defs><marker id="seta" viewBox="0 0 10 10" refX="10" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#2E7D32"/></marker><marker id="padrao" viewBox="0 0 10 10" refX="0" refY="5" markerWidth="10" markerHeight="10" orient="auto"><path d="M3,1 L7,9" stroke="#2E7D32" stroke-width="1.5"/></marker></defs>
+
+<circle cx="20.0" cy="20.0" r="17.0" fill="#E8F5E9" stroke="#2E7D32" stroke-width="1.6"/>
+</svg>

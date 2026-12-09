@@ -1,0 +1,30 @@
+[project]
+name = "rpa-exemplo"
+version = "0.1.0"
+description = "Exemplo de RPAs em Python e base da arquitetura de referência"
+readme = "README.md"
+requires-python = ">=3.13"
+dependencies = [
+    "botcity-maestro-sdk>=0.9.1",
+    "loguru>=0.7.3",
+    "openpyxl>=3.1.5",
+    "pandas>=3.0.6",
+    "pydantic>=2.14.1",
+    "python-dotenv>=1.2.4",
+    "pyyaml>=6.0.3",
+    "selenium>=4.51.0",
+    "tenacity>=9.2.1",
+]
+
+[dependency-groups]
+dev = [
+    "ruff>=0.17.2",
+]
+
+[tool.ruff]
+line-length = 120
+target-version = "py313"
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "B", "UP", "N", "SIM"]
+ignore = ["E501"]
