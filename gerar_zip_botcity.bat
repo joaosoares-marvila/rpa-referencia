@@ -14,8 +14,8 @@ if errorlevel 1 (
 if exist "%ZIP_NOME%" del /q "%ZIP_NOME%"
 if exist "%LISTA%" del /q "%LISTA%"
 
-rem Lista arquivos versionados e nao ignorados pelo .gitignore (ignora os que foram deletados do disco)
-for /f "usebackq delims=" %%F in (`git ls-files -co --exclude-standard`) do (
+rem Lista arquivos versionados e nao ignorados pelo .gitignore (ignora testes, SonarQube e arquivos deletados do disco)
+for /f "usebackq delims=" %%F in (`git ls-files -co --exclude-standard -- . ":!tests" ":!sonar-project.properties"`) do (
     if exist "%%F" echo %%F>>"%LISTA%"
 )
 

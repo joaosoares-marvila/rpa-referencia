@@ -33,3 +33,10 @@ logs/
 
 # Pacotes de publicação
 *.zip
+
+# Testes e cobertura
+.coverage
+.coverage.*
+coverage.xml
+htmlcov/
+.pytest_cache/
